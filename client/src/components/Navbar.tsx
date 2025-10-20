@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "./ThemeToggle";
 import { Menu, X } from "lucide-react";
+import { Link } from "wouter";
 
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -16,13 +17,12 @@ export function Navbar() {
             </a>
 
             <div className="hidden md:flex items-center gap-6">
-              <a
-                href="#rooms"
+              <Link
+                href="/rooms"
                 className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-                data-testid="link-rooms"
               >
-                Rooms
-              </a>
+                <a data-testid="link-rooms">Rooms</a>
+              </Link>
               <a
                 href="#amenities"
                 className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
@@ -49,9 +49,11 @@ export function Navbar() {
 
           <div className="hidden md:flex items-center gap-3">
             <ThemeToggle />
-            <Button variant="default" className="rounded-xl" data-testid="button-book-now">
-              Book Now
-            </Button>
+            <Link href="/rooms">
+              <Button variant="default" className="rounded-xl" data-testid="button-book-now">
+                Book Now
+              </Button>
+            </Link>
           </div>
 
           <div className="flex md:hidden items-center gap-2">
@@ -75,13 +77,14 @@ export function Navbar() {
       {mobileMenuOpen && (
         <div className="md:hidden border-t border-border bg-background">
           <div className="px-4 py-4 space-y-3">
-            <a
-              href="#rooms"
-              className="block py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Rooms
-            </a>
+            <Link href="/rooms">
+              <a
+                className="block py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Rooms
+              </a>
+            </Link>
             <a
               href="#amenities"
               className="block py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
@@ -103,9 +106,11 @@ export function Navbar() {
             >
               Contact
             </a>
-            <Button variant="default" className="w-full rounded-xl mt-2">
-              Book Now
-            </Button>
+            <Link href="/rooms">
+              <Button variant="default" className="w-full rounded-xl mt-2">
+                Book Now
+              </Button>
+            </Link>
           </div>
         </div>
       )}

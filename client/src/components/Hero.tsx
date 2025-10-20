@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
-import { Calendar, Users } from "lucide-react";
+import { Calendar } from "lucide-react";
+import { Link } from "wouter";
 import heroImage from "@assets/generated_images/Luxury_hotel_hero_image_12901ecf.png";
 
 export function Hero() {
@@ -25,21 +26,25 @@ export function Hero() {
               Escape to an oasis of tranquility and elegance. Experience world-class hospitality, breathtaking ocean views, and unforgettable moments.
             </p>
             <div className="flex flex-wrap gap-4">
-              <Button
-                size="lg"
-                className="text-base px-8 py-6 rounded-full"
-                data-testid="button-explore-rooms"
-              >
-                Explore Rooms
-              </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                className="text-base px-8 py-6 rounded-full bg-white/10 backdrop-blur-md border-white/30 text-white hover:bg-white/20"
-                data-testid="button-view-gallery"
-              >
-                View Gallery
-              </Button>
+              <Link href="/rooms">
+                <Button
+                  size="lg"
+                  className="text-base px-8 py-6 rounded-full"
+                  data-testid="button-explore-rooms"
+                >
+                  Explore Rooms
+                </Button>
+              </Link>
+              <a href="#gallery">
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="text-base px-8 py-6 rounded-full bg-white/10 backdrop-blur-md border-white/30 text-white hover:bg-white/20"
+                  data-testid="button-view-gallery"
+                >
+                  View Gallery
+                </Button>
+              </a>
             </div>
           </div>
 
@@ -62,28 +67,32 @@ export function Hero() {
                   <span className="font-semibold text-lg">$379/night</span>
                 </div>
               </div>
-              <Button
-                className="w-full text-base py-6 rounded-xl"
-                size="lg"
-                data-testid="button-check-availability"
-              >
-                <Calendar className="mr-2 h-5 w-5" />
-                Check Availability
-              </Button>
+              <Link href="/rooms">
+                <Button
+                  className="w-full text-base py-6 rounded-xl"
+                  size="lg"
+                  data-testid="button-check-availability"
+                >
+                  <Calendar className="mr-2 h-5 w-5" />
+                  Check Availability
+                </Button>
+              </Link>
             </div>
           </div>
         </div>
       </div>
 
       <div className="fixed bottom-0 left-0 right-0 lg:hidden bg-white dark:bg-card border-t border-border p-4 z-50">
-        <Button
-          className="w-full text-base py-6 rounded-xl"
-          size="lg"
-          data-testid="button-check-availability-mobile"
-        >
-          <Calendar className="mr-2 h-5 w-5" />
-          Check Availability
-        </Button>
+        <Link href="/rooms">
+          <Button
+            className="w-full text-base py-6 rounded-xl"
+            size="lg"
+            data-testid="button-check-availability-mobile"
+          >
+            <Calendar className="mr-2 h-5 w-5" />
+            Check Availability
+          </Button>
+        </Link>
       </div>
     </section>
   );

@@ -2,6 +2,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Users, Bed } from "lucide-react";
+import { Link } from "wouter";
 
 interface RoomCardProps {
   title: string;
@@ -22,6 +23,7 @@ export function RoomCard({
   capacity,
   beds,
   amenities,
+  slug,
 }: RoomCardProps) {
   return (
     <Card className="overflow-hidden group hover-elevate active-elevate-2 transition-all duration-300 hover:shadow-xl" data-testid={`card-room-${title.toLowerCase().replace(/\s+/g, '-')}`}>
@@ -70,9 +72,11 @@ export function RoomCard({
           )}
         </div>
 
-        <Button className="w-full rounded-xl" data-testid="button-view-details">
-          View Details
-        </Button>
+        <Link href={`/rooms/${slug}`}>
+          <Button className="w-full rounded-xl" data-testid="button-view-details">
+            View Details
+          </Button>
+        </Link>
       </div>
     </Card>
   );
